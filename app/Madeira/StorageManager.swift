@@ -1006,7 +1006,7 @@ struct StorageSection: View {
         HStack(spacing: 10) {
             if model.selecting && row.deletable {
                 Image(systemName: model.selected.contains(row.id) ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(model.selected.contains(row.id) ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(model.selected.contains(row.id) ? AppTheme.accent : Color.secondary)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.title).foregroundStyle(.primary)

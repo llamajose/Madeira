@@ -380,9 +380,9 @@ struct XboxGameSheet: View {
             case .active, .queued:
                 Button { xbox.pause(productId) } label: { steamActionLabel("Pause", symbol: "pause.fill") }.buttonStyle(.bordered)
             case .paused:
-                Button { xbox.install(productId) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.borderedProminent)
+                Button { xbox.install(productId) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.appProminent)
             case .failed:
-                Button { xbox.install(productId) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.borderedProminent)
+                Button { xbox.install(productId) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.appProminent)
             }
         } else if let installed = item.installed {
             Button {
@@ -390,11 +390,11 @@ struct XboxGameSheet: View {
                 dismiss(); open(entry)
             } label: {
                 HStack(spacing: 10) { Image(systemName: "play.fill"); Text("Open").fontWeight(.semibold) }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if item.owned != nil {
             Button { xbox.install(productId) } label: {
                 steamActionLabel("Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!xbox.signedIn)
+            }.buttonStyle(.appProminent).disabled(!xbox.signedIn)
         }
     }
 }

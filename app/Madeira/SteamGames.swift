@@ -808,7 +808,7 @@ struct SteamGamesSection: View {
                         let marked = batch.selected.contains(item.id)
                         Image(systemName: marked ? "checkmark.circle.fill" : "circle")
                             .font(.title2)
-                            .foregroundStyle(marked ? Color.accentColor : Color.secondary)
+                            .foregroundStyle(marked ? AppTheme.accent : Color.secondary)
                             .background(Circle().fill(.background))
                             .padding(8)
                             .accessibilityLabel(marked ? L("Selected") : L("Not selected"))
@@ -1712,7 +1712,7 @@ struct SteamGameSheet: View {
         if let installed = item.installed, updateOffered(installed) {
             VStack(alignment: .leading, spacing: 8) {
                 Button { startUpdate() } label: { steamActionLabel("Update", symbol: "arrow.down.circle.fill") }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.appProminent)
                 .disabled(!steam.signedIn)
                 Button {
                     let entry = LibraryModel.shared.steamEntry(installed, title: item.name)
@@ -1739,24 +1739,24 @@ struct SteamGameSheet: View {
                 dismiss(); open(entry)
             } label: {
                 HStack(spacing: 10) { Image(systemName: "play.fill"); Text("Open").fontWeight(.semibold) }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if let download = steam.downloads[appID] {
             switch download.state {
             case .active, .queued:
                 if Self.pauseFilled {
                     // A light bordered button over the blurred cover read as faded or turned off (the maintainer, 0.2.84).
                     Button { steam.pause(appID) } label: { steamActionLabel("Pause", symbol: "pause.fill") }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.appProminent)
                 } else {
                     Button { steam.pause(appID) } label: { steamActionLabel("Pause", symbol: "pause.fill") }
                         .buttonStyle(.bordered)
                 }
             case .paused:
                 Button { steam.install(appID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.appProminent)
             case .failed:
                 Button { steam.install(appID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.appProminent)
             }
         } else if ManifestKeep.isBroken(appID) {
             Button {} label: { steamActionLabel("Needs repair", symbol: "wrench.and.screwdriver") }
@@ -1764,7 +1764,7 @@ struct SteamGameSheet: View {
         } else if item.owned != nil {
             Button { steam.install(appID, library: partial ? nil : target) } label: {
                 steamActionLabel(partial ? "Resume download" : "Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!steam.signedIn || !partialKnown)
+            }.buttonStyle(.appProminent).disabled(!steam.signedIn || !partialKnown)
         }
     }
 

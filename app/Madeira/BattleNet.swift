@@ -190,7 +190,7 @@ struct BattleNetGameChips: View {
                     ForEach(BattleNet.games, id: \.code) { game in
                         let on = LaunchFlagChips.contains(arguments, BattleNet.argument(game.code))
                         Button(game.title) { arguments = BattleNet.toggled(arguments, code: game.code) }
-                            .buttonStyle(.bordered).tint(on ? Color.accentColor : Color.gray)
+                            .buttonStyle(.bordered).tint(on ? AppTheme.accent : Color.gray)
                             .font(.caption)
                             .accessibilityValue(on ? L("On") : L("Off"))
                     }

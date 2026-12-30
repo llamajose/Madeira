@@ -266,6 +266,7 @@
 		A1000FA1 /* LogSlim.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000FA1 /* LogSlim.swift */; };
 		A1000D71 /* DirectXPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000D71 /* DirectXPill.swift */; };
 		A1000F1A /* FluxLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000F1A /* FluxLook.swift */; };
+		A1000F7E /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000F7E /* AppTheme.swift */; };
 		A1000F1B /* FluxScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000F1B /* FluxScreens.swift */; };
 		A1000F2B /* RunStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000F2B /* RunStatus.swift */; };
 		A100018100 /* RemoteRunStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200018100 /* RemoteRunStatus.swift */; };
@@ -682,6 +683,7 @@
 		A2000FA1 /* LogSlim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LogSlim.swift"; sourceTree = "<group>"; };
 		A2000D71 /* DirectXPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DirectXPill.swift"; sourceTree = "<group>"; };
 		A2000F1A /* FluxLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FluxLook.swift"; sourceTree = "<group>"; };
+		A2000F7E /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme.swift"; sourceTree = "<group>"; };
 		A2000F1B /* FluxScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FluxScreens.swift"; sourceTree = "<group>"; };
 		A2000F2B /* RunStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RunStatus.swift"; sourceTree = "<group>"; };
 		A200018100 /* RemoteRunStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RemoteRunStatus.swift"; path = "RemoteRunStatus.swift"; sourceTree = "<group>"; };
@@ -1040,6 +1042,7 @@
 				A2000FA1 /* LogSlim.swift */,
 				A2000D71 /* DirectXPill.swift */,
 				A2000F1A /* FluxLook.swift */,
+				A2000F7E /* AppTheme.swift */,
 				A2000F1B /* FluxScreens.swift */,
 				A2000F2B /* RunStatus.swift */,
 				A200018100 /* RemoteRunStatus.swift */,
@@ -1661,6 +1664,7 @@
 				A1000FA1 /* LogSlim.swift in Sources */,
 				A1000D71 /* DirectXPill.swift in Sources */,
 				A1000F1A /* FluxLook.swift in Sources */,
+				A1000F7E /* AppTheme.swift in Sources */,
 				A1000F1B /* FluxScreens.swift in Sources */,
 				A1000F2B /* RunStatus.swift in Sources */,
 				A100018100 /* RemoteRunStatus.swift in Sources */,

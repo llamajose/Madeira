@@ -92,9 +92,9 @@ extension View {
     func newLookCard(_ radius: CGFloat = 22) -> some View { modifier(NewLookCard(radius: radius)) }
     func newLookGlass() -> some View { modifier(NewLookGlass()) }
     /// What sits behind a page that is not a list: Apple's system background (Apple rulebook
-    /// 4.17, 4.19). `grouped`: the page holds groups of rows (the grouped set).
+    /// 4.17, 4.19). `grouped`: the page holds groups of rows (the grouped set). A theme has its own (AppTheme.swift).
     func newLookPageBackground(grouped: Bool = false) -> some View {
-        background(Color(uiColor: grouped ? .systemGroupedBackground : .systemBackground).ignoresSafeArea())
+        background { AppThemeBackground(plain: Color(uiColor: grouped ? .systemGroupedBackground : .systemBackground)) }
     }
 }
 
@@ -142,7 +142,7 @@ struct NewLookScrollPage<Content: View>: View {
 }
 
 /// A page of rows (Stores, Downloads, Settings, Search): Apple's grouped list (Apple rulebook
-/// 9.32) on the grouped background the list draws itself (4.17). The controller's highlight
+/// 9.32) on the grouped background the list draws itself (4.17), or the theme's. The controller's highlight
 /// scrolls it, and the system's own focus stays off its rows while a controller is connected.
 /// `top`: when it changes the list scrolls back to its first row, `topID`.
 struct NewLookListPage<Content: View>: View {
@@ -154,6 +154,7 @@ struct NewLookListPage<Content: View>: View {
         ScrollViewReader { reader in
             List { content() }
                 .listStyle(.insetGrouped)
+                .appThemeListBackground()
                 // Search: dragging the list puts the keyboard away.
                 .scrollDismissesKeyboard(.immediately)
                 .modifier(NewLookRefresh(refresh: refresh))
@@ -1276,7 +1277,7 @@ struct NewLookStorePage: View {
                     NewLookStoreIcon(store: store, size: 60)
                         .overlay(alignment: .bottomTrailing) {
                             Image(systemName: "pencil.circle.fill").font(.title3)
-                                .symbolRenderingMode(.palette).foregroundStyle(.white, Color.accentColor)
+                                .symbolRenderingMode(.palette).foregroundStyle(AppTheme.onAccent, AppTheme.accent)
                                 .offset(x: 6, y: 6)
                         }
                         .padding(6)
@@ -1829,7 +1830,7 @@ struct LibrarySelectMark: ViewModifier {
                 if removable {
                     Image(systemName: marked ? "checkmark.circle.fill" : "circle")
                         .font(.title2).symbolRenderingMode(.palette)
-                        .foregroundStyle(.white, marked ? Color.accentColor : Color.black.opacity(0.35))
+                        .foregroundStyle(marked ? AppTheme.onAccent : .white, marked ? AppTheme.accent : Color.black.opacity(0.35))
                         .padding(6).accessibilityHidden(true)
                 }
             }
@@ -1996,7 +1997,7 @@ struct NewLookSheetButton: View {
     @Environment(\.startGlass) private var glass
     var body: some View {
         Group {
-            if filled { button.buttonStyle(.borderedProminent) } else if glass { button.buttonStyle(GlassCardButtonStyle()) } else { button.buttonStyle(.bordered) }
+            if filled { button.buttonStyle(.appProminent) } else if glass { button.buttonStyle(GlassCardButtonStyle()) } else { button.buttonStyle(.bordered) }
         }
         .buttonBorderShape(.capsule).controlSize(.large)
         .padItem(id, capsule: true, press: action)
@@ -2034,13 +2035,16 @@ private struct GlassCardButtonStyle: ButtonStyle {
 
 /// Play's look: Apple's prominent button, a capsule. Over cover art (the Library's banner) on
 /// iOS 26 it is Apple's prominent glass (controls over rich content: Apple rulebook 5.5); on a
-/// page it is the filled button, because glass stays out of the content (5.1).
+/// page it is the filled button, because glass stays out of the content (5.1). With a theme it is
+/// that theme's gradient in the same shape (AppTheme.swift).
 struct LookPlayStyle: ViewModifier {
     var overArt = false
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     func body(content: Content) -> some View {
         // (stock-apple) Apple's plain prominent button, no glass press glow (StockApple).
-        if #available(iOS 26.0, *), overArt, !reduceTransparency, !StockApple.on {
+        if let palette = AppTheme.current.palette {
+            content.buttonStyle(AppThemePlayStyle(palette: palette))
+        } else if #available(iOS 26.0, *), overArt, !reduceTransparency, !StockApple.on {
             content.buttonStyle(.glassProminent).buttonBorderShape(.capsule).controlSize(.large)
         } else {
             content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
@@ -2356,7 +2360,7 @@ struct NewLookSettingsList: View {
                 // JIT off: the row is the button that starts it (status sits next to what it
                 // describes: Apple rulebook 11.27).
                 if jit.enabled {
-                    LabeledContent(L("JIT"), value: L("On")).id("set-status")
+                    LabeledContent(L("JIT"), value: L("On")).id("set-status").modifier(AppThemeOnValue(on: true))
                 } else {
                     Button { starter.start(enableJIT) } label: {
                         HStack {
@@ -2369,7 +2373,7 @@ struct NewLookSettingsList: View {
                     .disabled(starter.starting)
                     .padItem("status", cornerRadius: 12, inset: -6) { starter.start(enableJIT) }
                 }
-                if let memory { LabeledContent(L("Memory+"), value: memory ? L("On") : L("Off")) }
+                if let memory { LabeledContent(L("Memory+"), value: memory ? L("On") : L("Off")).modifier(AppThemeOnValue(on: memory)) }
                 // (signing-expiry-warning) Only for a copy whose signing runs out weekly.
                 if SigningRefresh.warningEnabled, SigningRefresh.shared.weekly {
                     LabeledContent(L("Signing"), value: SigningRefresh.shared.expiryText)
@@ -2758,7 +2762,7 @@ struct NewLookStepTile: View {
     }
     private var fill: Color {
         switch step.state {
-        case .active: return Color.accentColor.opacity(0.2)
+        case .active: return AppTheme.accent.opacity(0.2)
         case .failed: return Color.red.opacity(0.18)
         default: return Color(uiColor: .tertiarySystemFill)
         }
@@ -3251,14 +3255,14 @@ struct StockStoreListPage: View {
         .textInputAutocapitalization(.never)
         .modifier(NewLookSearchFocus(field: $field))
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) { sortMenu }
+            ToolbarItem(placement: .topBarTrailing) { sortMenu.appThemeBarButton() }
             if Self.desktopButton {
                 if SteamOwnedLibrary.enabled && steam.signedIn {
-                    ToolbarItem(placement: .topBarTrailing) { addMenu }
+                    ToolbarItem(placement: .topBarTrailing) { addMenu.appThemeBarButton() }
                 }
-                ToolbarItem(placement: .topBarTrailing) { desktopButtonView }
+                ToolbarItem(placement: .topBarTrailing) { desktopButtonView.appThemeBarButton() }
             } else {
-                ToolbarItem(placement: .topBarTrailing) { accountsButton }
+                ToolbarItem(placement: .topBarTrailing) { accountsButton.appThemeBarButton() }
             }
         }
         // Add a Free Game (the Steam page's button, now in the + menu): Apple's form sheet, then Steam's answer.
@@ -3478,7 +3482,7 @@ struct StockStoreRow: View {
                 // came out under 4.5:1: review finding 14).
                 Text(button)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(AppTheme.accent)
                     .padding(.horizontal, 14).frame(minHeight: 30)
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     .accessibilityHidden(true)

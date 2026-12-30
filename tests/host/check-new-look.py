@@ -336,7 +336,7 @@ check('func detail(_ row: Row) -> String?' in look and 'L("about %@ left")' in l
       'Downloads: "1.2 GB of 13 GB · about 5 min left"')
 # (stock-apple) The ring's color is StockApple.ring: the label color with the switch on, the accent color with it off.
 check('Capsule().strokeBorder(StockApple.ring, lineWidth: 3)' in pad
-      and 'static var ring: Color { on ? Color.primary : Color.accentColor }' in pad
+      and 'static var ring: Color { on ? Color.primary : AppTheme.accent }' in pad
       and 'NewLookColor' not in pad + look + library,
       'a capsule item\'s highlight is a capsule, in the app\'s accent color (no colors of our own)')
 check('if let back, items[back] == nil { move(to: back, scroll: false); pending = back; return }' in pad

@@ -79,7 +79,7 @@ struct BatchResultSheet: View {
             .safeAreaInset(edge: .bottom) {
                 if let again = result.again, let run = self.again {
                     Button { dismiss(); run(again.ids) } label: { Text(again.title).frame(maxWidth: .infinity, minHeight: 44) }
-                        .buttonStyle(.borderedProminent).padding(.horizontal, 16).padding(.bottom, 8)
+                        .buttonStyle(.appProminent).padding(.horizontal, 16).padding(.bottom, 8)
                 }
             }
         }

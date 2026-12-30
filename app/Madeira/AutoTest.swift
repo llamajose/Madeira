@@ -446,7 +446,7 @@ struct AutoTestSettingsView: View {
                         Button { toggle(g.id) } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: picked.contains(g.id) ? "checkmark.circle.fill" : "circle")
-                                    .font(.title3).foregroundStyle(picked.contains(g.id) ? Color.accentColor : Color.secondary)
+                                    .font(.title3).foregroundStyle(picked.contains(g.id) ? AppTheme.accent : Color.secondary)
                                 Text(g.title).foregroundStyle(.primary)
                             }
                         }

@@ -1758,7 +1758,7 @@ private struct DiscordLogFile: Identifiable {
 struct GetHelpButtonStyle: ViewModifier {
     var prominent: Bool
     @ViewBuilder func body(content: Content) -> some View {
-        if prominent { content.buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14)) }
+        if prominent { content.buttonStyle(.appProminent).buttonBorderShape(.roundedRectangle(radius: 14)) }
         else { content.buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14)) }
     }
 }
@@ -1942,7 +1942,7 @@ struct GetHelpSheet: View {
                 Spacer()
                 if typing { Button("Done") { typing = false }.buttonStyle(.bordered).controlSize(.small) }
                 Button("Send") { lookAgain(nil) }
-                    .buttonStyle(.borderedProminent).controlSize(.small)
+                    .buttonStyle(.appProminent).controlSize(.small)
                     .disabled(GetHelpCore.wordCount(typed) == 0)
             }
             Text("Don't type passwords or personal details.").font(.footnote).foregroundStyle(.secondary)
@@ -2225,7 +2225,7 @@ struct GetHelpSheet: View {
             let bare = PlainWords.on && (all == [.last] || isNoFix(answer))
             if !bare {
                 Text(String(format: L("Step %d of %d"), index + 1, all.count).uppercased())
-                    .font(.subheadline.weight(.bold)).foregroundStyle(Color.accentColor)
+                    .font(.subheadline.weight(.bold)).foregroundStyle(AppTheme.accent)
             }
             pageText(all[index])
             if !bare { dots(all.count, index) }
@@ -2282,7 +2282,7 @@ struct GetHelpSheet: View {
             Text("Get Help doesn't have a fix for this one yet. Try again, or ask in the Madeira Discord.")
                 .font(.title3).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if !tries.isEmpty {
-                Text(L("You can still try").uppercased()).font(.subheadline.weight(.bold)).foregroundStyle(Color.accentColor).padding(.top, 8)
+                Text(L("You can still try").uppercased()).font(.subheadline.weight(.bold)).foregroundStyle(AppTheme.accent).padding(.top, 8)
                 ForEach(tries, id: \.self) { Text("\u{2022} " + PlainWords.plain($0)).font(.body).fixedSize(horizontal: false, vertical: true) }
             }
             rating
@@ -2374,7 +2374,7 @@ struct GetHelpSheet: View {
             errorLine
             Text(GetHelp.reportButton ? "Your report couldn't be sent" : "Get Help can't answer right now").font(.largeTitle.bold())
             Text(message).font(.title3).foregroundStyle(.secondary)
-            Text("Do this instead".uppercased()).font(.subheadline.weight(.bold)).foregroundStyle(Color.accentColor).padding(.top, 24)
+            Text("Do this instead".uppercased()).font(.subheadline.weight(.bold)).foregroundStyle(AppTheme.accent).padding(.top, 24)
             Text("Tap Save copy for Discord and post the file in the Madeira Discord.").font(.title2.bold())
         } bottom: {
             if !noRun {

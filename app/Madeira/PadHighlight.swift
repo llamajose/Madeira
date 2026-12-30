@@ -1194,7 +1194,7 @@ enum StockApple {
     static let namesKey = "madeiraGridCoverNames"
     /// The ring's color: the label color (white in dark mode), the same on every screen; 0.2.84 used
     /// the accent color, which a tint above the item could change.
-    static var ring: Color { on ? Color.primary : Color.accentColor }
+    static var ring: Color { on ? Color.primary : AppTheme.accent }
     /// A list row: every row in Madeira's lists (padRow, NewLookLinkRow, the game page's rows) is
     /// tagged with inset -6; covers, cards and buttons use the usual -4, a tab in the tab bar 0.
     static func isRow(capsule: Bool, grid: String?, inset: CGFloat) -> Bool {

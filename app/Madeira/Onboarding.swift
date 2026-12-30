@@ -337,7 +337,7 @@ struct OnboardingView: View {
     private func primary(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(words(title), systemImage: symbol).fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 36)
-        }.buttonStyle(.borderedProminent).controlSize(.large)
+        }.buttonStyle(.appProminent).controlSize(.large)
     }
 
     private func secondary(_ title: String, action: @escaping () -> Void) -> some View {
@@ -354,7 +354,7 @@ struct OnboardingView: View {
                 }
             }
             .frame(width: 26, height: 26)
-            .background((done ? Color.green : Color.accentColor).opacity(0.15), in: Circle()).accessibilityHidden(true)
+            .background((done ? Color.green : AppTheme.accent).opacity(0.15), in: Circle()).accessibilityHidden(true)
             Text(text).fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(done ? .secondary : .primary)
         }
@@ -894,14 +894,14 @@ struct OnboardingView: View {
                     if done {
                         Text("Installed").foregroundStyle(.secondary)
                     } else if on {
-                        Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(Color.accentColor)
+                        Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(AppTheme.accent)
                     }
                 }
                 .padding(.horizontal, 14).frame(minHeight: 44).contentShape(Rectangle())
             } else {
             HStack(spacing: 12) {
                 Image(systemName: done ? "checkmark.circle.fill" : (on ? "checkmark.square.fill" : "square"))
-                    .font(.title3).foregroundStyle(done ? Color.green : Color.accentColor)
+                    .font(.title3).foregroundStyle(done ? Color.green : AppTheme.accent)
                 Text(LocalizedStringKey(title)).foregroundStyle(Color.primary)
                 Spacer(minLength: 0)
                 if done { Text("Installed").font(.footnote).foregroundStyle(.secondary) }

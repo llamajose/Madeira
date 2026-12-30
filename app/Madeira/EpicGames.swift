@@ -412,9 +412,9 @@ struct EpicGameSheet: View {
             case .active, .queued:
                 Button { epic.pause(appName) } label: { steamActionLabel("Pause", symbol: "pause.fill") }.buttonStyle(.bordered)
             case .paused:
-                Button { epic.install(appName) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.borderedProminent)
+                Button { epic.install(appName) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.appProminent)
             case .failed:
-                Button { epic.install(appName) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.borderedProminent)
+                Button { epic.install(appName) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.appProminent)
             }
         } else if let installed = item.installed {
             Button {
@@ -422,11 +422,11 @@ struct EpicGameSheet: View {
                 dismiss(); open(entry)
             } label: {
                 HStack(spacing: 10) { Image(systemName: "play.fill"); Text("Open").fontWeight(.semibold) }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if item.owned != nil {
             Button { epic.install(appName) } label: {
                 steamActionLabel(epic.hasPartialDownload(appName) ? "Resume download" : "Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!epic.signedIn)
+            }.buttonStyle(.appProminent).disabled(!epic.signedIn)
         }
     }
 

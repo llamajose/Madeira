@@ -660,6 +660,7 @@ struct ModInstallSheet: View {
         }
         // Never swiped away: it closes with its own buttons only.
         .interactiveDismissDisabled(true)
+        .modifier(AppThemeRoot())   // ModInstallWindow opens it outside the app's own views
         .onAppear {
             Self.shown = request.id
             LogStore.shared.log("[mods] install sheet opened")
@@ -800,7 +801,7 @@ struct FomodStepView: View {
         } label: {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: single ? (on ? "largecircle.fill.circle" : "circle") : (on ? "checkmark.square.fill" : "square"))
-                    .foregroundStyle(locked ? Color.secondary : Color.accentColor)
+                    .foregroundStyle(locked ? Color.secondary : AppTheme.accent)
                     .font(.title3)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: plugin.name).foregroundStyle(kind == .notUsable ? .secondary : .primary)

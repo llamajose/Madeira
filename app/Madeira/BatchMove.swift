@@ -658,7 +658,7 @@ struct BatchMovePicker: View {
                             HStack {
                                 Text(name).foregroundStyle(.primary)
                                 Spacer()
-                                if name == place { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+                                if name == place { Image(systemName: "checkmark").foregroundStyle(AppTheme.accent) }
                             }
                         }
                     }
@@ -671,7 +671,7 @@ struct BatchMovePicker: View {
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: valid.contains(item.id) ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(valid.contains(item.id) ? Color.accentColor : Color.secondary)
+                                    .foregroundStyle(valid.contains(item.id) ? AppTheme.accent : Color.secondary)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(item.title).foregroundStyle(.primary)
                                     Text(detail(item)).font(.footnote).foregroundStyle(.secondary)

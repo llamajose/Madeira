@@ -512,7 +512,7 @@ struct SteamWorkshopSections: View {
             }
             .swipeActions(edge: .leading) {
                 if job == nil, item.downloadable, !onDisk || model.record(appID).needsUpdate(item) {
-                    Button(onDisk ? "Update" : "Download") { model.download(item, appID: appID) }.tint(.accentColor)
+                    Button(onDisk ? "Update" : "Download") { model.download(item, appID: appID) }.tint(AppTheme.accent)
                 }
             }
     }

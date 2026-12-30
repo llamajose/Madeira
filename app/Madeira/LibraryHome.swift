@@ -387,6 +387,10 @@ struct LibraryHomeBackdrop: View {
     @AppStorage(StockApple.artKey) private var artSetting = true
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var hasArt: Bool {
+        guard StockArt.shows(artSetting), !reduceTransparency, let entry else { return false }
+        return LibraryCoverCache.Source.hero(entry) != nil || LibraryCoverCache.Source.entry(entry) != nil
+    }
 
     var body: some View {
         // The black alone sets the size. In 0.3.11 the art did too: as tall as the screen, it was taller than the
@@ -394,6 +398,8 @@ struct LibraryHomeBackdrop: View {
         Color.black
             .overlay(alignment: .top) {
                 ZStack(alignment: .top) {
+                    // Nothing to show from the game: the theme's background, black without a theme.
+                    if !hasArt { AppThemeBackground(plain: .black) }
                     if StockArt.shows(artSetting), !reduceTransparency, let entry {
                         ZStack(alignment: .top) {
                             LibraryHomeBlur(entry: entry).overlay(Color.black.opacity(0.52))
@@ -944,9 +950,9 @@ struct LibraryHomeDownloads: View {
         LibraryHomeRound(id: "hm-top-downloads", symbol: "arrow.down.circle", label: L("Downloads"), action: open)
             .overlay(alignment: .topTrailing) {
                 if count > 0 {
-                    Text(verbatim: "\(count)").font(.caption2.bold()).foregroundStyle(.white)
+                    Text(verbatim: "\(count)").font(.caption2.bold()).foregroundStyle(AppTheme.onAccent)
                         .padding(.horizontal, 4).frame(minWidth: 18, minHeight: 18)
-                        .background(Color.accentColor, in: Capsule())
+                        .background(AppTheme.accent, in: Capsule())
                         .offset(x: 4, y: -4)
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
@@ -1087,7 +1093,7 @@ struct LibraryHomeSidebar: View {
             .accessibilityAddTraits(.isHeader)
     }
     private func icon(_ symbol: String) -> some View {
-        Image(systemName: symbol).foregroundStyle(Color.accentColor).frame(width: 26).accessibilityHidden(true)
+        Image(systemName: symbol).foregroundStyle(AppTheme.accent).frame(width: 26).accessibilityHidden(true)
     }
     private func row(_ id: String, _ title: String, _ symbol: String, count: Int? = nil, section: LibraryHomeModel.Section) -> some View {
         button(id, on: model.section == section, action: { model.section = section; picked() }) {

@@ -459,9 +459,9 @@ struct EAGameSheet: View {
             case .active, .queued:
                 Button { ea.pause(offerID) } label: { steamActionLabel("Pause", symbol: "pause.fill") }.buttonStyle(.bordered)
             case .paused:
-                Button { ea.install(offerID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.borderedProminent)
+                Button { ea.install(offerID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.appProminent)
             case .failed:
-                Button { ea.install(offerID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.borderedProminent)
+                Button { ea.install(offerID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.appProminent)
             }
         } else if let installed = item.installed {
             Button {
@@ -469,11 +469,11 @@ struct EAGameSheet: View {
                 dismiss(); open(entry)
             } label: {
                 HStack(spacing: 10) { Image(systemName: "play.fill"); Text("Open").fontWeight(.semibold) }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if let owned = item.owned {
             Button { ea.install(offerID) } label: {
                 steamActionLabel(ea.hasPartialDownload(offerID) ? "Resume download" : "Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!ea.signedIn || !owned.downloadable)
+            }.buttonStyle(.appProminent).disabled(!ea.signedIn || !owned.downloadable)
         }
     }
 

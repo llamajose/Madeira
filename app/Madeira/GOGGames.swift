@@ -424,9 +424,9 @@ struct GOGGameSheet: View {
             case .active, .queued:
                 Button { gog.pause(productID) } label: { steamActionLabel("Pause", symbol: "pause.fill") }.buttonStyle(.bordered)
             case .paused:
-                Button { gog.install(productID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.borderedProminent)
+                Button { gog.install(productID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.appProminent)
             case .failed:
-                Button { gog.install(productID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.borderedProminent)
+                Button { gog.install(productID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.appProminent)
             }
         } else if let installed = item.installed {
             Button {
@@ -434,11 +434,11 @@ struct GOGGameSheet: View {
                 dismiss(); open(entry)
             } label: {
                 HStack(spacing: 10) { Image(systemName: "play.fill"); Text("Open").fontWeight(.semibold) }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if item.owned != nil {
             Button { gog.install(productID) } label: {
                 steamActionLabel(gog.hasPartialDownload(productID) ? "Resume download" : "Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!gog.signedIn)
+            }.buttonStyle(.appProminent).disabled(!gog.signedIn)
         }
     }
 

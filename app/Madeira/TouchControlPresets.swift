@@ -857,7 +857,7 @@ struct ControlLayoutMenu: View {
                     HStack(spacing: 4) {
                         Text(presets.active?.name ?? "Custom")
                         Image(systemName: "chevron.up.chevron.down").font(.caption)
-                    }.foregroundStyle(Color.accentColor)
+                    }.foregroundStyle(AppTheme.accent)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
@@ -1137,7 +1137,7 @@ struct TouchLayoutsManager: View {
                         .font(.caption).foregroundStyle(Color.secondary)
                 }
                 Spacer()
-                if currentForGame == p.id { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+                if currentForGame == p.id { Image(systemName: "checkmark").foregroundStyle(AppTheme.accent) }
             }
             .contentShape(Rectangle())
         }

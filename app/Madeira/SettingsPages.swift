@@ -72,8 +72,11 @@ enum SettingsPages {
         /// The page's name in ids (the controller's highlight, Search).
         var key: String { String(describing: self) }
 
-        /// The colour of the page's icon square.
+        /// The colour of the page's icon square: its own, or the theme's in turn down each group (AppTheme.swift).
         var color: Color {
+            AppTheme.icon(SettingsPages.groups.lazy.compactMap { $0.1.firstIndex(of: self) }.first ?? 0, own: ownColor)
+        }
+        private var ownColor: Color {
             func rgb(_ value: Int) -> Color { Color(red: Double(value >> 16) / 255, green: Double(value >> 8 & 0xff) / 255, blue: Double(value & 0xff) / 255) }
             switch self {
             case .steam: return rgb(0x2b5d93)
@@ -193,6 +196,7 @@ struct SettingsPageView: View {
 
     var body: some View {
         Form { content }
+            .appThemeListBackground()
             .presents(PresentOnce.on && page == .drives) { $0.batchMoveDialogs() }
             .overlay { if page == .credits, CreditsHearts.enabled { CreditsHearts() } }   // CreditsHearts.swift
             // A controller walks the rows with Madeira's highlight, which the page follows (settings-pad-rows).
@@ -307,12 +311,14 @@ struct SettingsPageView: View {
     /// Advanced › Logs: the Logs page's rows, one page deeper.
     private var deepLogs: some View {
         Form { LogsSection(padOpen: PadSettingsRows.on ? $padDeepLog : nil) }
+            .appThemeListBackground()
             .navigationTitle("Logs")
             .navigationDestination(item: $padDeepLog) { LogViewer(item: $0).padSettingsSubpage() }
             .padSettingsSubpage()
     }
 
     @ViewBuilder private var appearance: some View {
+        Section { AppThemePicker() } header: { Text(L("Theme")) }     // AppTheme.swift
         // The Library as a rail of covers and the picked game over the whole page (FluxLook.swift).
         // env.MADEIRA_FLUX_LOOK = 0 takes the look and this row away.
         // ml2260: the Stores tab's Steam Big Picture row; off by default (experimental).
@@ -346,9 +352,10 @@ struct SettingsPageView: View {
                 Text("Medium").tag(1)
                 Text("Large").tag(2)
             }
+            .id(AppTheme.current)   // a menu picker keeps its first tint: a new theme makes it anew
             .padItem("ap-cover-size", cornerRadius: 12) { coverWidth = NewLook.coverWidths[(NewLook.coverStep(coverWidth) + 1) % 3] }
             // (run-badge-grid) Games per row, Run marks on covers, Run mark size (RunStatus.swift).
-            RunGridAppearanceRows()
+            RunGridAppearanceRows().id(AppTheme.current)
             // (stock-apple-stage3) The game's Steam art behind the Library and its page (RunStatus.swift StockArtBackdrop).
             if StockApple.artHeader {
                 Toggle(L("Game art behind pages"), isOn: $artBehind).padToggle("ap-art-behind", $artBehind)

@@ -436,9 +436,9 @@ struct ItchGameSheet: View {
             case .active, .queued:
                 Button { itch.pause(gameID) } label: { steamActionLabel("Pause", symbol: "pause.fill") }.buttonStyle(.bordered)
             case .paused:
-                Button { itch.install(gameID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.borderedProminent)
+                Button { itch.install(gameID) } label: { steamActionLabel("Resume", symbol: "arrow.down.circle.fill") }.buttonStyle(.appProminent)
             case .failed:
-                Button { itch.install(gameID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.borderedProminent)
+                Button { itch.install(gameID) } label: { steamActionLabel("Try Again", symbol: "arrow.clockwise") }.buttonStyle(.appProminent)
             }
         } else if let installed = item.installed {
             Button {
@@ -449,11 +449,11 @@ struct ItchGameSheet: View {
                     Image(systemName: installed.setup != nil ? "shippingbox.fill" : "play.fill")
                     Text(installed.setup != nil ? "Run installer" : "Open").fontWeight(.semibold)
                 }.frame(minWidth: 100, minHeight: 30)
-            }.buttonStyle(.borderedProminent)
+            }.buttonStyle(.appProminent)
         } else if item.owned != nil {
             Button { itch.install(gameID) } label: {
                 steamActionLabel(itch.hasPartialDownload(gameID) ? "Resume download" : "Install", symbol: "arrow.down.circle.fill")
-            }.buttonStyle(.borderedProminent).disabled(!itch.signedIn)
+            }.buttonStyle(.appProminent).disabled(!itch.signedIn)
         }
     }
 
@@ -593,7 +593,7 @@ struct ItchFindView: View {
             if inLibrary != nil {
                 Button("Open") { chosen(game.id) }.buttonStyle(.bordered)
             } else if free {
-                Button("Add") { itch.add(game); chosen(game.id) }.buttonStyle(.borderedProminent)
+                Button("Add") { itch.add(game); chosen(game.id) }.buttonStyle(.appProminent)
             } else if let url = game.url {
                 Link("Buy", destination: url).buttonStyle(.bordered)
             }

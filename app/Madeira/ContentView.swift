@@ -2182,7 +2182,7 @@ struct ContentView: View {
             Text(input.touchMode ? "Touch" : input.relative ? "Relative" : "Absolute")
                 .font(.system(size: 13, weight: .semibold))
                 .frame(minWidth: 82, minHeight: 32)
-                .background((input.relative ? Color.accentColor : Color.secondary).opacity(0.28))
+                .background((input.relative ? AppTheme.accent : Color.secondary).opacity(0.28))
                 .cornerRadius(6)
         }
         .transition(.opacity)
@@ -2300,7 +2300,7 @@ struct ContentView: View {
                 Button("Enable JIT") {
                     enableJIT()
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.appProminent)
 
                 Button("Steam Testing") {
                     // Steam S3 first boot: virtual desktop (Steam needs a
@@ -5406,7 +5406,7 @@ struct SetupGuideView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundColor(.accentColor)
+                .foregroundColor(AppTheme.accent)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline).fontWeight(.medium)
@@ -5420,9 +5420,9 @@ struct SetupGuideView: View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(number)")
                 .font(.caption).fontWeight(.bold)
-                .foregroundColor(.white)
+                .foregroundColor(AppTheme.onAccent)
                 .frame(width: 22, height: 22)
-                .background(Circle().fill(Color.accentColor))
+                .background(Circle().fill(AppTheme.accent))
             Text(text)
                 .font(.subheadline)
         }
@@ -7606,7 +7606,7 @@ struct MappingPanel: View {
                             .font(hig ? .footnote.weight(.medium) : .system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.55)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: hig ? 44 : 30)
-                            .background(RoundedRectangle(cornerRadius: 7).fill(on ? Color.accentColor.opacity(0.6) : .white.opacity(0.12)))
+                            .background(RoundedRectangle(cornerRadius: 7).fill(on ? AppTheme.accent.opacity(0.6) : .white.opacity(0.12)))
                     }
                     .buttonStyle(.plain)
                 }

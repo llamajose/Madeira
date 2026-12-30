@@ -170,9 +170,9 @@ private struct ControllerRow: View {
             } icon: { Image(systemName: "gamecontroller.fill") }
             Spacer()
             Text("Player \(slot + 1)")
-                .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                .font(.caption.weight(.semibold)).foregroundStyle(AppTheme.onAccent)
                 .padding(.horizontal, 8).padding(.vertical, 3)
-                .background(Capsule().fill(Color.accentColor))
+                .background(Capsule().fill(AppTheme.accent))
         }
     }
 }
@@ -253,34 +253,34 @@ private struct ButtonTestView: View {
     private func face(_ t: String, _ on: Bool) -> some View {
         Text(t).font(.system(size: 14, weight: .bold))
             .frame(width: 30, height: 30)
-            .background(Circle().fill(on ? Color.accentColor : Color(.systemGray5)))
-            .foregroundStyle(on ? Color.white : Color.secondary)
+            .background(Circle().fill(on ? AppTheme.accent : Color(.systemGray5)))
+            .foregroundStyle(on ? AppTheme.onAccent : Color.secondary)
     }
     private func pill(_ t: String, _ on: Bool) -> some View {
         Text(t).font(.system(size: 10, weight: .semibold))
             .frame(width: 60, height: 16)
-            .background(Capsule().fill(on ? Color.accentColor : Color(.systemGray5)))
-            .foregroundStyle(on ? Color.white : Color.secondary)
+            .background(Capsule().fill(on ? AppTheme.accent : Color(.systemGray5)))
+            .foregroundStyle(on ? AppTheme.onAccent : Color.secondary)
     }
     private func bar(_ t: String, _ v: Float) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(t).font(.system(size: 10)).foregroundStyle(.secondary)
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(.systemGray5))
-                Capsule().fill(Color.accentColor).frame(width: CGFloat(max(0, min(1, v))) * 60)
+                Capsule().fill(AppTheme.accent).frame(width: CGFloat(max(0, min(1, v))) * 60)
             }.frame(width: 60, height: 8)
         }
     }
     private func stick(_ s: GCControllerDirectionPad, _ pressed: Bool) -> some View {
         ZStack {
-            Circle().stroke(pressed ? Color.accentColor : Color(.systemGray4), lineWidth: 2).frame(width: 56, height: 56)
-            Circle().fill(Color.accentColor).frame(width: 16, height: 16)
+            Circle().stroke(pressed ? AppTheme.accent : Color(.systemGray4), lineWidth: 2).frame(width: 56, height: 56)
+            Circle().fill(AppTheme.accent).frame(width: 16, height: 16)
                 .offset(x: CGFloat(s.xAxis.value) * 20, y: CGFloat(-s.yAxis.value) * 20)
         }
     }
     private func dpad(_ d: GCControllerDirectionPad) -> some View {
         let cell: (Bool) -> AnyView = { on in
-            AnyView(RoundedRectangle(cornerRadius: 3).fill(on ? Color.accentColor : Color(.systemGray5)).frame(width: 18, height: 18))
+            AnyView(RoundedRectangle(cornerRadius: 3).fill(on ? AppTheme.accent : Color(.systemGray5)).frame(width: 18, height: 18))
         }
         return VStack(spacing: 2) {
             cell(d.up.isPressed)

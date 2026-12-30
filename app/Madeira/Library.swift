@@ -4235,7 +4235,7 @@ struct LibraryDetail: View {
             HStack(spacing: 8) {
                 Group {
                     if icon {
-                        Label { Text(LocalizedStringKey(item.title)).foregroundStyle(Color.primary) } icon: { Image(systemName: item.symbol).foregroundStyle(Color.accentColor) }
+                        Label { Text(LocalizedStringKey(item.title)).foregroundStyle(Color.primary) } icon: { Image(systemName: item.symbol).foregroundStyle(AppTheme.accent) }
                     } else {
                         Text(LocalizedStringKey(item.title)).foregroundStyle(Color.primary)
                     }
@@ -4871,7 +4871,7 @@ struct LibraryDetail: View {
                 Text(String(format: L("Made for problems players had with %@. Try one if the game doesn't start or crashes."), entry.title))
                     .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button { open(.compatibility) } label: { Text(L("See fixes")).frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.appProminent)
                     .padItem("gp-newfix-see", cornerRadius: 12, inset: -4) { open(.compatibility) }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading).newLookCard()
@@ -4883,7 +4883,7 @@ struct LibraryDetail: View {
             Text(L(fix.title))
             Text(L(fix.note)).font(.caption).foregroundStyle(.secondary)
             HStack(spacing: 6) {
-                Text(String(format: L("Added in build %d"), fix.build)).foregroundStyle(Color.accentColor)
+                Text(String(format: L("Added in build %d"), fix.build)).foregroundStyle(AppTheme.accent)
                 if !fix.proven { Text(L("Testing")).foregroundStyle(.orange) }
             }
             .font(.caption2.weight(.semibold))
@@ -6086,7 +6086,7 @@ struct LaunchFlagChips: View {
                 ForEach(Self.flags, id: \.self) { flag in
                     let on = Self.contains(arguments, flag)
                     Button(flag) { arguments = Self.toggled(arguments, flag) }
-                        .buttonStyle(.bordered).tint(on ? Color.accentColor : Color.gray)
+                        .buttonStyle(.bordered).tint(on ? AppTheme.accent : Color.gray)
                         .font(.caption.monospaced())
                         .accessibilityValue(on ? L("On") : L("Off"))
                 }
@@ -7785,10 +7785,10 @@ struct SessionTileLabel: View {
             Text(LocalizedStringKey(title)).font(.caption.weight(.medium)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
             if let subtitle { Text(subtitle).font(.caption2).opacity(0.7).lineLimit(1) }
         }
-        .foregroundStyle(on ? Color.white : Color.primary)
+        .foregroundStyle(on ? AppTheme.onAccent : Color.primary)
         .frame(maxWidth: .infinity, minHeight: 76)
         .padding(.horizontal, 4)
-        .background(on ? Color.accentColor : Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 16))
+        .background(on ? AppTheme.accent : Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 16))
         .animation(UIAccessibility.isReduceMotionEnabled ? nil : .easeInOut(duration: 0.15), value: on)
         .contentShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)
@@ -8903,10 +8903,10 @@ extension LibraryView {
                     // Add a Game: Apple's "+" in the bar (an action on this screen: Apple rulebook 8.1, 8.23).
                     .toolbar {
                         if LibrarySelect.enabled && StorageUsage.deleteEnabled {
-                            ToolbarItem(placement: .topBarTrailing) { LibrarySelectButton() }
+                            ToolbarItem(placement: .topBarTrailing) { LibrarySelectButton().appThemeBarButton() }
                         }
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button { browser = true } label: { Label(L("Add a Game"), systemImage: "plus") }
+                            Button { browser = true } label: { Label(L("Add a Game"), systemImage: "plus") }.appThemeBarButton()
                         }
                     }
                     .navigationDestination(for: NewLookRoute.self) { lookRoute($0) }
@@ -9470,7 +9470,7 @@ extension LibraryDetail {
             HStack(spacing: 12) {
                 Button(action: start) {
                     HStack(spacing: 8) {
-                        if playing { ProgressView().tint(.white); Text("Starting JIT").fontWeight(.semibold) }
+                        if playing { ProgressView().tint(AppTheme.onAccent); Text("Starting JIT").fontWeight(.semibold) }
                         else { Image(systemName: "play.fill"); Text("Play").fontWeight(.semibold) }
                     }
                     .frame(maxWidth: .infinity)
@@ -9577,7 +9577,7 @@ extension LibraryDetail {
         let playButton = Button(action: start) {
             HStack(spacing: 8) {
                 if playing {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(AppTheme.onAccent)
                     Text("Starting JIT").fontWeight(.semibold)
                 } else {
                     Image(systemName: "play.fill"); Text("Play").fontWeight(.semibold)
