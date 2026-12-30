@@ -254,29 +254,34 @@ struct AppThemePicker: View {
     @AppStorage(AppTheme.key) private var picked = AppTheme.standard
     @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 56
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: 4)], spacing: 12) {
-            ForEach(AppTheme.allCases) { theme in
-                let on = theme == picked
-                Button { picked = theme } label: {
-                    VStack(spacing: 6) {
-                        AppThemeSwatch(theme: theme)
-                            .padding(5)
-                            .overlay { if on { Circle().strokeBorder(theme.tint ?? .accentColor, lineWidth: 2.5) } }
-                        Text(L(theme.title)).font(.caption.weight(on ? .semibold : .regular))
-                            .foregroundStyle(on ? Color.primary : Color.secondary)
-                            .lineLimit(1).minimumScaleFactor(0.8)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
-                }
-                // Not the list's own button: the row holds five, and a tap presses only the one under it.
-                .buttonStyle(.plain)
-                .accessibilityLabel(L(theme.title))
-                .accessibilityAddTraits(on ? .isSelected : [])
-                .padItem("ap-theme-" + theme.rawValue, cornerRadius: 12) { picked = theme }
-            }
+        // One row across the whole card, whatever its width; more rows only when large text needs them.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) { swatches }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: 4)], spacing: 12) { swatches }
         }
         .padding(.vertical, 4)
+    }
+    private var swatches: some View {
+        ForEach(AppTheme.allCases) { theme in
+            let on = theme == picked
+            Button { picked = theme } label: {
+                VStack(spacing: 6) {
+                    AppThemeSwatch(theme: theme)
+                        .padding(5)
+                        .overlay { if on { Circle().strokeBorder(theme.tint ?? .accentColor, lineWidth: 2.5) } }
+                    Text(L(theme.title)).font(.caption.weight(on ? .semibold : .regular))
+                        .foregroundStyle(on ? Color.primary : Color.secondary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
+                .frame(minWidth: width, idealWidth: width, maxWidth: .infinity)
+                .contentShape(Rectangle())
+            }
+            // Not the list's own button: the row holds five, and a tap presses only the one under it.
+            .buttonStyle(.plain)
+            .accessibilityLabel(L(theme.title))
+            .accessibilityAddTraits(on ? .isSelected : [])
+            .padItem("ap-theme-" + theme.rawValue, cornerRadius: 12) { picked = theme }
+        }
     }
 }
 
